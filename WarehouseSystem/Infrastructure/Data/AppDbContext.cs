@@ -9,20 +9,12 @@ namespace WarehouseSystem.Infrastructure.Data
         {
         }
 
-       
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlite("Data Source=Products.db");
-        }
-
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
             modelBuilder.Entity<Supplier>().ToTable("Suppliers");
             modelBuilder.Entity<Category>().ToTable("Categories");
-            modelBuilder.Entity<PurchaseInvoice>().ToTable("PurchaseInvoices");
+            modelBuilder.Entity<PurchaseInvoice>().ToTable("PurchaseInvoices"); 
             modelBuilder.Entity<PurchaseInvoiceItem>().ToTable("PurchaseInvoiceItems");
             modelBuilder.Entity<User>().ToTable("User");
             modelBuilder.Entity<Item>().ToTable("Items");
@@ -37,21 +29,29 @@ namespace WarehouseSystem.Infrastructure.Data
             modelBuilder.Entity<SalesInvoice>().ToTable("SalesInvoices");
             modelBuilder.Entity<SalesInvoiceItem>().ToTable("SalesInvoiceItems");
 
-            // مثال على العلاقات (يمكنك إلغاء التعليق بعد التأكد من الخصائص)
-            // modelBuilder.Entity<Item>()
-            //     .HasOne(i => i.UpdatedByUser)
-            //     .WithMany()
-            //     .HasForeignKey(i => i.UpdatedByUserId);
 
-            // modelBuilder.Entity<Item>()
-            //     .HasOne(i => i.category)
-            //     .WithMany()
-            //     .HasForeignKey(i => i.CategoryId);
 
-            // modelBuilder.Entity<PurchaseInvoice>()
-            //     .HasOne(i => i.user)
-            //     .WithMany()
-            //     .HasForeignKey(i => i.CreatedByUserId);
+
+
+
+            //        modelBuilder.Entity<Item>()
+            //.HasOne(i => i.UpdatedByUser)
+            //.WithMany() //  
+            //.HasForeignKey(i => i.UpdatedByUserId);
+
+            //      modelBuilder.Entity<Item>()
+            //.HasOne(i => i.category)
+            //.WithMany() //  
+            //.HasForeignKey(i => i.CategoryId);
+
+            //      modelBuilder.Entity<PurchaseInvoice>()
+            //.HasOne(i => i.user)
+            //.WithMany() //  
+            //.HasForeignKey(i => i.CreatedByUserId);
+
+
+
+
         }
     }
 }

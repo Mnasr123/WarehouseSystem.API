@@ -20,11 +20,13 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
 
-//builder.Services.AddDbContext<AppDbContext>(builders => builders.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
-
+//builder.Services.AddDbContext<AppDbContext>(builders => builders.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite("Data Source=Products.db"));
-
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+//builder.Services.AddDbContext<AppDbContext>(options =>
+//    options.UseSqlite("Data Source=Products.db"));
+//builder.Services.AddDbContext<AppDbContext>(options =>
+    //options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 
